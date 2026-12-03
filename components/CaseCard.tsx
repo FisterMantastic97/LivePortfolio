@@ -50,7 +50,19 @@ export function CaseRow({ c }: { c: CaseMeta }) {
   )
 }
 
+// Newest first. Craft & Cup leads because it is still being built and the bar opened in November 2026.
 export const CASES: CaseMeta[] = [
+  {
+    slug: 'craft-and-cup',
+    catno: 'Solo build',
+    plate: 'craft',
+    project: 'Craft & Cup',
+    kind: 'Product design and build',
+    title: 'Just write what you taste.',
+    blurb: 'A live AI tasting journal for coffee and, since November, cocktails and spirits. I designed and shipped it solo by directing AI coding agents. Plain-language notes become a structured flavor wheel.',
+    facts: [['Role', 'Product owner and designer, solo'], ['Stack', 'Next.js, Supabase, Claude'], ['Status', 'Live, coffee and spirits']],
+    cat: 'design',
+  },
   {
     slug: 'driving-alert-salience',
     catno: 'ISE 298',
@@ -94,16 +106,5 @@ export const CASES: CaseMeta[] = [
     blurb: 'A 67-driver survey on how people rate analog, hybrid, and digital car dashboards, as automakers trade knobs for touchscreens.',
     facts: [['Role', 'Co-researcher'], ['Sample', '67 drivers, 3 dashboard types'], ['When', 'Fall 2024']],
     cat: 'research',
-  },
-  {
-    slug: 'craft-and-cup',
-    catno: 'Solo build',
-    plate: 'craft',
-    project: 'Craft & Cup',
-    kind: 'Product design and build',
-    title: 'Just write what you taste.',
-    blurb: 'A live AI coffee journal I designed and shipped solo, built by directing AI coding agents. Plain-language tasting notes become a structured flavor wheel.',
-    facts: [['Role', 'Product owner and designer, solo'], ['Stack', 'Next.js, Supabase, Claude'], ['Status', 'Live, always in progress']],
-    cat: 'design',
   },
 ]

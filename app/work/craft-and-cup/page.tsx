@@ -12,7 +12,8 @@ import Image from 'next/image'
 
 export const metadata = caseMetadata('craft-and-cup', 'Just write what you taste.')
 
-// Everything on this page comes from the Craft & Cup case study brief, current as of October 2026.
+// Sources: the Craft & Cup case study brief (October 2026), and for the bar and the counts, the
+// Craft & Cup repo's README, ROADMAP.md, docs/design-system.md and git history as of December 3, 2026.
 
 const TRAINING: [string, string][] = [
   ['Behavioral Science (B.A.)', 'Stats are framed as reflection. No streaks, badges, or points, so journaling never turns into pressure to perform.'],
@@ -57,7 +58,7 @@ export default function Page() {
           <CaseCover
             crumb="Craft & Cup"
             title={<>Just write what you <span className="tang">taste.</span></>}
-            lede="Craft & Cup is a live AI coffee journal I designed and shipped solo. You describe a coffee in your own words, and the app maps them onto the specialty coffee flavor wheel. It's where my love of coffee and my San José State training met. It's live, and it will always be a work in progress."
+            lede="Craft & Cup is a live AI tasting journal I designed and shipped solo. It started with coffee, and in November it opened a second side for spirits and cocktails. You describe a drink in your own words, and the app maps them onto a flavor wheel. It's where my love of coffee and my San José State training met. It's live, and it will always be a work in progress."
             seal={{ number: 'LIVE', sublabel: 'SHIPPED SOLO', ring: '★ DESIGNED · BUILT · SHIPPED ★ EST. 2026 ' }}
           />
 
@@ -65,7 +66,7 @@ export default function Page() {
 
           <MetaStrip items={[
             ['Role', 'Product owner + designer (solo)'],
-            ['Type', 'Personal product'],
+            ['Type', 'Personal product, two sides'],
             ['Stack', 'Next.js · Supabase · Claude'],
             ['Status', 'Live · mycraftcup.com'],
             ['Timeline', 'April 2026 to now'],
@@ -74,11 +75,11 @@ export default function Page() {
             <ReadToggle />
 
             <SpecPlate
-              model="Personal product · Live, always in progress"
+              model="Personal product · Coffee and spirits · Live"
               rows={[
-                ['Question', 'Can plain-language tasting notes become data you can compare?'],
-                ['Method', 'Named standards, seven expert evaluations, one roadmap.'],
-                ['Outcome', 'Live at mycraftcup.com. Accessibility checked on every pull request.'],
+                ['Question', 'Can plain-language tasting notes become data you can compare, for more than one drink?'],
+                ['Method', 'Named standards, expert evaluations, one design system for two looks.'],
+                ['Outcome', 'Live at mycraftcup.com, coffee and spirits. Accessibility checked on every pull request.'],
                 ['Takeaway', 'The dangerous failures are the silent ones.'],
               ]}
             />
@@ -86,15 +87,16 @@ export default function Page() {
           <Section num="01" heading="At a Glance">
             <p>You log a bag of beans and describe how it tastes, in your own words. The app maps those words onto the Specialty Coffee Association flavor wheel. Over time the journal builds a picture of your palate. It shows the flavor families you return to, your go-to origins, and how your taste drifts month to month.</p>
             <p>Around that sit a brew calculator and espresso timer, drink recipes, side-by-side compare, a friends feed, and a public profile that reads like a coffee identity instead of a list of posts.</p>
+            <p>Since November there&rsquo;s a second side, a tiki bar for spirits and cocktails. It has its own journal of bottles, cocktail recipes, and a Mix bench, all on the same components as coffee.</p>
             <p>I own every product and design decision. I started with almost no coding experience, so I built it by directing AI coding agents under rules I set, and every design change waits for my approval.</p>
             <Stats
               items={[
-                { n: '75', l: 'pull requests merged' },
-                { n: '7', l: 'expert evaluation passes' },
-                { n: '54', l: 'end-to-end browser tests' },
+                { n: '459', l: 'pull requests merged' },
+                { n: '2', l: 'sides on one set of components' },
+                { n: '44', l: 'bar screens drawn and contrast-checked before the build' },
                 { n: '204', l: 'screenshots compared per refactor' },
               ]}
-              note="Counts from the public repo as of October 2026. There's no measured user base yet, so there are no user numbers here."
+              note="Counts from the project's history as of December 3, 2026. There's no measured user base yet, so there are no user numbers here."
             />
           </Section>
 
@@ -219,6 +221,50 @@ export default function Page() {
 
           <Section
             num="05"
+            heading="A Second Bar"
+            summary="In November the app opened a tiki bar for spirits and cocktails. It got its own look and nothing else. Every shared control works the same on both sides."
+          >
+            <p>On November 26 the spirits side opened to everyone. Bottles go in the Journal, drinks go in Cocktails, and Brew becomes Mix. It has its own look, a shipwreck bar at night and a bamboo bar by day, and it&rsquo;s held to coffee&rsquo;s finish.</p>
+            <p>My rule for it was &ldquo;consistency is key.&rdquo; A control both sides have does the same thing on both. The More menu is one sheet, and a dialog is a dialog. The drawings change the look, never the behavior, and a browser test holds the shared controls to that, so the two sides can&rsquo;t quietly drift apart.</p>
+            <Pull>The bar gets its own look. It never gets its own behavior.</Pull>
+            <p>Before any of it was built, 44 screens were drawn for phone and desktop, in light and dark, and each was checked for WCAG 2.1 AA contrast on a local render. On the bar, a test now holds every text and accent color to 4.5:1 or better on all four surfaces.</p>
+            <figure className="figure">
+              <div className="fig-head">
+                <p className="fig-k">★ Fig 05 · The bar</p>
+                <p className="fig-t">Same app, same controls, a different room</p>
+              </div>
+              <div className="shot-pair phones">
+                <Image src="/craft/bar-home.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The spirits side's Home screen, titled Craft &amp; Cup Spirits &amp; Cocktails, under paper lanterns and a pufferfish lamp. A panel below says Your bar starts here, with Log bottles, Save your drinks, and Mix with help, and a Create a free account button." />
+                <Image src="/craft/bar-cocktail.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="An example Daiquiri on the spirits side, rated 8.6 out of 10, with its spec of gold rum, lime juice, and simple syrup in ounces, a lime wheel garnish, and a Mix this button." />
+              </div>
+              <p className="fig-note">Captured December 2026 from a local build, using the app&rsquo;s built-in examples. The tab bar, the cards, and the way a recipe opens all match coffee&rsquo;s.</p>
+            </figure>
+            <p>The bar&rsquo;s own tools follow the same rules as coffee&rsquo;s. Fix my drink asks how the last one tasted in plain words, like too sour or too sweet, and gives a bartender&rsquo;s read of the whole spec. A cocktail gets a flavor wheel of its own, built from the spirits branch of the flavor vocabulary.</p>
+            <figure className="figure">
+              <div className="fig-head">
+                <p className="fig-k">★ Fig 06 · The bar&rsquo;s tools</p>
+                <p className="fig-t">Plain words in, again</p>
+              </div>
+              <div className="shot-pair phones">
+                <Image src="/craft/bar-fix.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="Fix my drink. It shows the Daiquiri's spec and asks How did it taste, with buttons for First time, It's great, Too sour, Too sweet, Too strong, Too weak, and Look it over, above a Get advice button." />
+                <Image src="/craft/bar-wheel.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The Daiquiri's flavor wheel, with rings for spirit character, sweet, fruit, and citrus, and notes like hogo, molasses, banana, and lime. Below it, How it drinks reads balanced and medium strength." />
+              </div>
+              <p className="fig-note">Like the brew calculator, Fix my drink starts with how the drink tasted, not with numbers (left). The cocktail&rsquo;s wheel works like a coffee&rsquo;s (right).</p>
+            </figure>
+              <DeepRead title="What a new bar may change, and must keep">
+                <dl className="specs">
+                  <div><dt>May change</dt><dd>Its palette, under the same color token names. Its typefaces, ornament, drawings, corner shape, and words. The bar uses Fraunces and Karla and rounded cards where coffee uses Cormorant, Jost, and square corners.</dd></div>
+                  <div><dt>Must keep</dt><dd>What every shared control does, the type scale and its 12px floor, 44px touch targets, a focus ring at 3:1 on every surface, 4.5:1 for every text color, ornament out of the accessibility tree, and motion that holds still for reduced-motion users.</dd></div>
+                  <div><dt>One data model</dt><dd>Bottles and cocktails live in the same tables as beans and recipes, marked by drink. Read rules, row limits, Recently deleted, sharing, and export work for both, and the two never mix on screen.</dd></div>
+                  <div><dt>The age line</dt><dd>&ldquo;I&rsquo;m 21 or older&rdquo; is asked the first time anyone opens the bar. The server checks that answer before the bar&rsquo;s AI replies, so skipping the screen doesn&rsquo;t skip the check.</dd></div>
+                  <div><dt>What Mix knows</dt><dd>Fix my drink stands on a body of notes about how famous cocktail bars balance and fix drinks. Their principles are cited, and their recipes are never copied in.</dd></div>
+                  <div><dt>Written down</dt><dd>A design system document covers the tokens, the components, and both looks, and each rule names its WCAG, Nielsen, or HIG reason. Its last section says how to add the next bar, like beer or wine.</dd></div>
+                </dl>
+              </DeepRead>
+          </Section>
+
+          <Section
+            num="06"
             heading="How It Was Built"
             summary="I directed AI coding agents the way a human factors engineer supervises automation. I set the goals, the rules, and the checkpoints."
           >
@@ -231,19 +277,19 @@ export default function Page() {
                   <div><dt>Architecture</dt><dd>In July the app lived in two near-duplicate page files, so every fix had to land twice, and once it didn&rsquo;t. In October the remaining 18,900-line page became a 1,350-line shell and 14 feature modules, and the snapshot harness showed every screen unchanged.</dd></div>
                   <div><dt>AI on the server</dt><dd>Model calls go through server routes that hold the key, check the session, and enforce a monthly quota, 10 flavor maps and 5 recommendations on the free tier. Clients send structured data, never prompt text.</dd></div>
                   <div><dt>Security</dt><dd>Row-level security, an enforced Content Security Policy, passwordless sign-in, and private photos behind short-lived signed links. Photos are re-encoded in the browser, so location data never reaches storage.</dd></div>
-                  <div><dt>Quality gates</dt><dd>Every pull request runs lint, formatting, 49 unit tests, a production build, 54 end-to-end browser tests, and the accessibility suite. An uptime check hits the site, sign-in, and the database every 30 minutes.</dd></div>
-                  <div><dt>Performance</dt><dd>Code splitting cut the first download from 320 KB of JavaScript to 217 KB. Field data still shows a slow first paint, 2.64 s first contentful paint and 4.3 s largest contentful paint. That&rsquo;s the next piece of work.</dd></div>
+                  <div><dt>Quality gates</dt><dd>Every pull request runs lint, formatting, the unit and database tests, a production build, the end-to-end browser suite, and the accessibility suite. By December that came to 130 end-to-end test files and 237 test files for the logic and the database. An uptime check hits the site, sign-in, and the database every 30 minutes.</dd></div>
+                  <div><dt>Performance</dt><dd>Code splitting cut the first download from 320 KB of JavaScript to 217 KB. In October, field data still showed a slow first paint, 2.64 s first contentful paint and 4.3 s largest contentful paint. In November each tab&rsquo;s styles moved into a sheet that loads with that tab, so coffee&rsquo;s blocking CSS went from 29.7 KB to 25.5 KB compressed, with all 204 screenshots unchanged. Field data stays the judge.</dd></div>
                   <div><dt>Limits</dt><dd>The evaluations were expert and heuristic reviews, run with AI agents and verified against the code. No real users have tested it yet.</dd></div>
                 </dl>
               </DeepRead>
           </Section>
 
-          <Outcome num="06">
-            <p>It&rsquo;s live at mycraftcup.com. Accessibility is checked by machine on every pull request. An axe-core suite tests every tab and dialog in both themes, at phone and desktop widths, and a change that breaks it can&rsquo;t merge. To be precise, this is self-directed WCAG 2.1 AA conformance, not a third-party audit.</p>
+          <Outcome num="07">
+            <p>It&rsquo;s live at mycraftcup.com. Accessibility is checked by machine on every pull request. An axe-core suite tests every tab and dialog on both sides, in both themes, at phone and desktop widths, and a change that breaks it can&rsquo;t merge. To be precise, this is self-directed WCAG 2.1 AA conformance, not a third-party audit.</p>
             <p className="twist">Measured, not eyeballed. Contrast ratios were computed, and text under 12px on phones went from 289 of 650 elements to 99.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 05 · Before and after</p>
+                <p className="fig-k">★ Fig 07 · Before and after</p>
                 <p className="fig-t">Accessibility fixes, with the numbers</p>
               </div>
               <div className="ba-wrap" tabIndex={0} role="region" aria-label="Accessibility fixes, before and after">
@@ -260,8 +306,8 @@ export default function Page() {
             </figure>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 06 · Live</p>
-                <p className="fig-t">mycraftcup.com, as it stands today</p>
+                <p className="fig-k">★ Fig 08 · Live</p>
+                <p className="fig-t">mycraftcup.com, the coffee side in October 2026</p>
               </div>
               <div className="shot-pair phones">
                 <Image src="/craft/landing-wheel.jpg" width={750} height={1624} sizes="(min-width: 600px) 240px, 37vw" alt="The Craft &amp; Cup landing page with a colorful multi-tier flavor wheel for a featured coffee and its tasting note." />
@@ -272,17 +318,18 @@ export default function Page() {
             <Takeaways items={[
               <><b>The dangerous failures are the silent ones.</b> The worst bugs never threw an error. Failed saves said &ldquo;Added to your journal&rdquo; for beans that vanished on reload. Each one now has a test or a monitor, which is the patient-safety habit of designing for the failure you can&rsquo;t see.</>,
               <><b>Duplication is a correctness problem.</b> Two near-identical copies of the app meant a crash fix landed in one and not the other. Removing the copy prevented the next bug.</>,
+              <><b>Consistency is a rule you can test.</b> The bar was allowed its own look and nothing else. A browser test holds the shared controls to the same behavior on both sides, so a second bar can&rsquo;t drift from the first.</>,
               <><b>Refine before you overhaul.</b> The first evaluation could have justified a redesign. The better call was keeping a distinctive identity, fixing the layer underneath it, and carrying it into every screen.</>,
             ]} />
           </Outcome>
 
           <Reflection
-            num="07"
+            num="08"
             summary="Directing AI agents turned out to be a human factors problem. Next is testing with real users."
             items={[
             { h: 'What I learned', body: 'Directing AI agents is a human factors problem. The work got trustworthy once the rules, checkpoints, and verification were designed, not when the code got faster. Honesty is a design constraint too, which is why the recommender suggests styles and never invents products.' },
             { h: 'What I’d change', body: 'The personas are assumption-based, and no real users have tested it yet. Every evaluation so far has been expert review. I’d get real people in front of it sooner.' },
-            { h: 'What’s next', body: 'Usability testing with five to seven people, then an A/B test of the persona onboarding against a single path. On the build side, a faster first paint and better photo handling. Further out, tea, cocktails, and wine, once the data model stops assuming coffee.' },
+            { h: 'What’s next', body: 'Usability testing with five to seven people, then an A/B test of the persona onboarding against a single path. On the build side, a faster first paint. Cocktails are done, and beer or wine would each be a new bar on the same rules.' },
           ]} />
 
           <Footer prevHref="/work" nextHref="/work/driving-alert-salience" />

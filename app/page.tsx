@@ -9,7 +9,7 @@ import EmailButton from '@/components/EmailButton'
 
 const CURRENTLY: [string, string][] = [
   ['Recently finished', 'My M.S. thesis on in-car alert design.'],
-  ['Recently shipped', 'Craft & Cup, a coffee companion app.'],
+  ['Recently shipped', 'Craft & Cup’s second side, a tiki bar for cocktails and spirits.'],
   ['Curious about', 'HUDs and automotive alert design.'],
 ]
 

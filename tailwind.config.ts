@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         cream: '#F2EBDA',
         espresso: '#2D1F15',
-        walnut: '#8B6F47',
+        walnut: '#7F6541',
         tangerine: '#E85D3F',
         sunray: '#E5B033',
         soda: '#F2A6A0',

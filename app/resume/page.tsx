@@ -62,13 +62,13 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Craft & Cup: Specialty Coffee Web App',
+    title: 'Craft & Cup: Coffee and Spirits Web App',
     ctx: <a href="https://mycraftcup.com/" target="_blank" rel="noopener noreferrer">mycraftcup.com</a>,
     href: '/work/craft-and-cup',
     no: 'Solo build',
     bullets: [
-      'Designed and shipped a live full-stack product solo, from wireframes through deployment, including an LLM workflow converting freeform tasting notes into a structured flavor wheel.',
-      'Audited and remediated the interface against WCAG AA using axe-core, correcting ARIA attributes, heading semantics, and color contrast.',
+      'Designed and shipped a live full-stack product solo by directing AI coding agents, from wireframes through deployment, with an LLM workflow that turns freeform tasting notes into a structured flavor wheel.',
+      'Extended it to cocktails and spirits on shared components, and built it to WCAG 2.1 AA through self-directed conformance, with axe-core checks on every screen in both themes.',
     ],
   },
   {
