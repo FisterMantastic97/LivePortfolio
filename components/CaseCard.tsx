@@ -11,6 +11,8 @@ export type CaseMeta = {
   facts: [string, string][]
   cat: string
   catno: string
+  /** A short sticker beside the project name, like "New update". Real text, so it reads aloud with the card. */
+  badge?: string
 }
 
 /** Home page card: plate on top, the finding as the headline. */
@@ -19,7 +21,7 @@ export default function CaseCard({ c }: { c: CaseMeta }) {
     <Link className="card" href={`/work/${c.slug}`}>
       <WorkPlate kind={c.plate} catno={c.catno} />
       <div className="card-body">
-        <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span></p>
+        <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span>{c.badge && <span className="cm-new">{c.badge}</span>}</p>
         <h3>{c.title}</h3>
         <p className="card-out">{c.blurb}</p>
         <span className="card-go">Read the case study</span>
@@ -35,7 +37,7 @@ export function CaseRow({ c }: { c: CaseMeta }) {
       <Link className="crow" href={`/work/${c.slug}`}>
         <WorkPlate kind={c.plate} catno={c.catno} />
         <div className="card-body">
-          <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span></p>
+          <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span>{c.badge && <span className="cm-new">{c.badge}</span>}</p>
           <h3>{c.title}</h3>
           <p className="card-out">{c.blurb}</p>
           <dl className="crow-facts">
@@ -62,6 +64,7 @@ export const CASES: CaseMeta[] = [
     blurb: 'A live AI tasting journal for coffee and, since November, cocktails and spirits. I designed and shipped it solo by directing AI coding agents. Plain-language notes become a structured flavor wheel.',
     facts: [['Role', 'Product owner and designer, solo'], ['Stack', 'Next.js, Supabase, Claude'], ['Status', 'Live, coffee and spirits']],
     cat: 'design',
+    badge: 'New update',
   },
   {
     slug: 'driving-alert-salience',

@@ -222,27 +222,40 @@ export default function Page() {
           <Section
             num="05"
             heading="A Second Bar"
-            summary="In November the app opened a tiki bar for spirits and cocktails. It got its own look and nothing else. Every shared control works the same on both sides."
+            summary="In November the app opened a tiki bar for spirits and cocktails. It&rsquo;s a full theme swap, with new type, shapes and drawings, not just new colors. What you do on it stays the same, and so do the contrast ratios."
           >
-            <p>On November 26 the spirits side opened to everyone. Bottles go in the Journal, drinks go in Cocktails, and Brew becomes Mix. It has its own look, a shipwreck bar at night and a bamboo bar by day, and it&rsquo;s held to coffee&rsquo;s finish.</p>
-            <p>My rule for it was &ldquo;consistency is key.&rdquo; A control both sides have does the same thing on both. The More menu is one sheet, and a dialog is a dialog. The drawings change the look, never the behavior, and a browser test holds the shared controls to that, so the two sides can&rsquo;t quietly drift apart.</p>
-            <Pull>The bar gets its own look. It never gets its own behavior.</Pull>
-            <p>Before any of it was built, 44 screens were drawn for phone and desktop, in light and dark, and each was checked for WCAG 2.1 AA contrast on a local render. On the bar, a test now holds every text and accent color to 4.5:1 or better on all four surfaces.</p>
+            <p>On November 26 the spirits side opened to everyone. Bottles go in the Journal, drinks go in Cocktails, and Brew becomes Mix.</p>
+            <p>It&rsquo;s a theme swap, not a palette swap. Coffee is art deco, black, cream and gold, with square corners and hairline frames. The bar goes further out. It&rsquo;s a shipwreck bar at night and a bamboo bar by day, with lamp-lit planks, paper lanterns, painted bottles, and a pufferfish. The type changes too, from Cormorant Garamond and Jost to Fraunces and Karla, with tab titles in Kaushan Script. Cards round their corners, and the accent turns jade green by day.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 05 · The bar</p>
-                <p className="fig-t">Same app, same controls, a different room</p>
+                <p className="fig-k">★ Fig 05 · Two looks</p>
+                <p className="fig-t">Change everything you see, nothing you do</p>
+              </div>
+              <div className="shot-pair phones">
+                <Image src="/craft/coffee-journal.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="Coffee's Journal in art deco. A spaced serif title, Your Journal, over a gold rule, square Beans and Pantry buttons, a search field, and an example bean card for Pike Place Roast with a gold Log Bean button." />
+                <Image src="/craft/bar-journal.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The bar's Journal in tiki style. A script title, Journal, beside a shelf of painted bottles on dark planks, rounded Bottles and Pantry buttons, a search field, and an example bottle card for Pot Still Gold Rum with a rounded Log a bottle button." />
+              </div>
+              <p className="fig-note">The same Journal on each side. The title, the Pantry switch, search, the month, the card, and the floating Log button sit in the same places and work the same way. Captured December 2026 from a local build, using the app&rsquo;s built-in examples.</p>
+            </figure>
+            <p>My rule for it was &ldquo;consistency is key.&rdquo; A control both sides have does the same thing on both. The More menu is one sheet, and a dialog is a dialog. The drawings change the look, never the interaction, and a browser test holds the shared controls to that, so the two sides can&rsquo;t quietly drift apart.</p>
+            <Pull>The bar gets its own look. It never gets its own behavior.</Pull>
+            <p>A bolder look makes contrast harder, so it was checked before and after the build. All 44 screens were drawn for phone and desktop, in light and dark, and each was checked for WCAG 2.1 AA contrast on a local render. Now a test holds every text and accent color on the bar to 4.5:1 or better on all four of its surfaces.</p>
+            <p>A theme swap also breaks things a palette swap never would. By day the bar&rsquo;s top bar is walnut, and the page&rsquo;s green focus ring measured 1.02:1 against it. So the ring switches to a dark ink there and keeps its 3:1.</p>
+            <figure className="figure">
+              <div className="fig-head">
+                <p className="fig-k">★ Fig 06 · The room</p>
+                <p className="fig-t">How far out the bar goes</p>
               </div>
               <div className="shot-pair phones">
                 <Image src="/craft/bar-home.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The spirits side's Home screen, titled Craft &amp; Cup Spirits &amp; Cocktails, under paper lanterns and a pufferfish lamp. A panel below says Your bar starts here, with Log bottles, Save your drinks, and Mix with help, and a Create a free account button." />
                 <Image src="/craft/bar-cocktail.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="An example Daiquiri on the spirits side, rated 8.6 out of 10, with its spec of gold rum, lime juice, and simple syrup in ounces, a lime wheel garnish, and a Mix this button." />
               </div>
-              <p className="fig-note">Captured December 2026 from a local build, using the app&rsquo;s built-in examples. The tab bar, the cards, and the way a recipe opens all match coffee&rsquo;s.</p>
+              <p className="fig-note">The bar&rsquo;s Home under paper lanterns (left), and a cocktail&rsquo;s page (right). The tab bar, the cards, and the way a recipe opens all match coffee&rsquo;s.</p>
             </figure>
             <p>The bar&rsquo;s own tools follow the same rules as coffee&rsquo;s. Fix my drink asks how the last one tasted in plain words, like too sour or too sweet, and gives a bartender&rsquo;s read of the whole spec. A cocktail gets a flavor wheel of its own, built from the spirits branch of the flavor vocabulary.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 06 · The bar&rsquo;s tools</p>
+                <p className="fig-k">★ Fig 07 · The bar&rsquo;s tools</p>
                 <p className="fig-t">Plain words in, again</p>
               </div>
               <div className="shot-pair phones">
@@ -253,8 +266,9 @@ export default function Page() {
             </figure>
               <DeepRead title="What a new bar may change, and must keep">
                 <dl className="specs">
-                  <div><dt>May change</dt><dd>Its palette, under the same color token names. Its typefaces, ornament, drawings, corner shape, and words. The bar uses Fraunces and Karla and rounded cards where coffee uses Cormorant, Jost, and square corners.</dd></div>
+                  <div><dt>May change</dt><dd>Its palette, under the same color token names. Its typefaces, ornament, drawings, corner shape, and words. The bar uses Fraunces, Karla, and Kaushan Script, rounded cards, and jade green by day, where coffee uses Cormorant, Jost, square corners, and gold.</dd></div>
                   <div><dt>Must keep</dt><dd>What every shared control does, the type scale and its 12px floor, 44px touch targets, a focus ring at 3:1 on every surface, 4.5:1 for every text color, ornament out of the accessibility tree, and motion that holds still for reduced-motion users.</dd></div>
+                  <div><dt>Ornament</dt><dd>Every drawing lives in CSS backgrounds or is hidden from screen readers, so the room never reaches the accessibility tree. Anything that moves holds still for reduced-motion users, and under forced colors the plain boxes come back.</dd></div>
                   <div><dt>One data model</dt><dd>Bottles and cocktails live in the same tables as beans and recipes, marked by drink. Read rules, row limits, Recently deleted, sharing, and export work for both, and the two never mix on screen.</dd></div>
                   <div><dt>The age line</dt><dd>&ldquo;I&rsquo;m 21 or older&rdquo; is asked the first time anyone opens the bar. The server checks that answer before the bar&rsquo;s AI replies, so skipping the screen doesn&rsquo;t skip the check.</dd></div>
                   <div><dt>What Mix knows</dt><dd>Fix my drink stands on a body of notes about how famous cocktail bars balance and fix drinks. Their principles are cited, and their recipes are never copied in.</dd></div>
@@ -289,7 +303,7 @@ export default function Page() {
             <p className="twist">Measured, not eyeballed. Contrast ratios were computed, and text under 12px on phones went from 289 of 650 elements to 99.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 07 · Before and after</p>
+                <p className="fig-k">★ Fig 08 · Before and after</p>
                 <p className="fig-t">Accessibility fixes, with the numbers</p>
               </div>
               <div className="ba-wrap" tabIndex={0} role="region" aria-label="Accessibility fixes, before and after">
@@ -306,7 +320,7 @@ export default function Page() {
             </figure>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 08 · Live</p>
+                <p className="fig-k">★ Fig 09 · Live</p>
                 <p className="fig-t">mycraftcup.com, the coffee side in October 2026</p>
               </div>
               <div className="shot-pair phones">
@@ -318,7 +332,7 @@ export default function Page() {
             <Takeaways items={[
               <><b>The dangerous failures are the silent ones.</b> The worst bugs never threw an error. Failed saves said &ldquo;Added to your journal&rdquo; for beans that vanished on reload. Each one now has a test or a monitor, which is the patient-safety habit of designing for the failure you can&rsquo;t see.</>,
               <><b>Duplication is a correctness problem.</b> Two near-identical copies of the app meant a crash fix landed in one and not the other. Removing the copy prevented the next bug.</>,
-              <><b>Consistency is a rule you can test.</b> The bar was allowed its own look and nothing else. A browser test holds the shared controls to the same behavior on both sides, so a second bar can&rsquo;t drift from the first.</>,
+              <><b>Consistency is a rule you can test.</b> The bar got a whole new theme and nothing else. A browser test holds the shared controls to the same behavior on both sides, and a contrast test holds its colors, so a bolder look can&rsquo;t cost anyone access.</>,
               <><b>Refine before you overhaul.</b> The first evaluation could have justified a redesign. The better call was keeping a distinctive identity, fixing the layer underneath it, and carrying it into every screen.</>,
             ]} />
           </Outcome>

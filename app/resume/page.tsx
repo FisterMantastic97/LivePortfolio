@@ -4,7 +4,8 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import EmailButton from '@/components/EmailButton'
 
-// The web edition of /public/resume.pdf. Keep the wording in step with the PDF when either one changes.
+// The web edition of his master resume (Nicholas_Mitchell_Resume_Master.pdf, sent 2026-12-03). Keep the wording
+// in step with it and with /public/resume.pdf when any of them changes.
 
 export const metadata = {
   title: 'Resume | Nicholas Mitchell',
@@ -20,7 +21,7 @@ const CITI = 'https://www.citiprogram.org/verify/?wd877cd09-0ced-41fc-ad1c-24337
 const SKILLS: [string, string][] = [
   ['Research methods', 'Experimental design, moderated usability testing, contextual inquiry, user interviews, heuristic evaluation, persona development, survey design, thematic analysis, IRB and informed consent'],
   ['Data & analysis', 'Mixed ANOVA, regression, non-parametric testing, PCA and CFA, power analysis, data cleaning and documentation; SPSS, Python (pingouin, pandas), MATLAB, G*Power, Excel, Qualtrics'],
-  ['Design & technical', 'Figma, wireframing and prototyping, interaction design, WCAG AA accessibility (axe-core); React, Next.js, TypeScript, Git, relational databases, LLM API integration, PsychoPy'],
+  ['Design & technical', 'Figma, wireframing and prototyping, interaction design, WCAG AA accessibility (axe-core); AI-assisted (vibe) coding with React, Next.js, TypeScript, Git, relational databases, LLM API integration, PsychoPy'],
   ['Instrumentation', 'Eye tracking, ECG, force sensors, multi-camera session capture, equipment setup and calibration, oscilloscope and multimeter'],
 ]
 
@@ -34,7 +35,18 @@ const PROJECTS: Project[] = [
     no: 'ISE 298',
     bullets: [
       'Designed and ran a 2x2 within-subjects experiment with 24 participants on how visual versus auditory alert modality and intensity affect detection speed and accuracy under task load.',
-      'Built the simulation and protocol in Python and PsychoPy, secured IRB approval, moderated every session as sole researcher, analyzed results in pingouin and SPSS, and defended the work to a faculty committee.',
+      'Built the simulation in Python and PsychoPy with AI-assisted coding, wrote the protocol, secured IRB approval, moderated every session as sole researcher, analyzed results in pingouin and SPSS, and defended the work to a faculty committee.',
+    ],
+  },
+  {
+    title: 'Craft & Cup: Coffee and Spirits Companion Web App',
+    ctx: <a href="https://mycraftcup.com/" target="_blank" rel="noopener noreferrer">mycraftcup.com</a>,
+    href: '/work/craft-and-cup',
+    no: 'Solo build',
+    bullets: [
+      'Designed and shipped a live, public full-stack web app solo, built with AI-assisted coding on Next.js, Supabase, and Vercel. Users journal coffee, spirits, and cocktails, and an LLM workflow converts freeform tasting notes into a structured flavor wheel.',
+      'Designed separate coffee and spirits modes, each with its own visual theme (letterpress cafe and tiki), for phone and desktop, applying Apple HIG touch targets and Nielsen’s heuristics. Built to WCAG AA using self-directed axe-core checks, with fixes to ARIA attributes, heading semantics, and color contrast.',
+      'Maintains a 40+ phase product roadmap covering security hardening, performance, SEO, and a freemium model. Monitors the live app with Sentry error tracking and PostHog analytics.',
     ],
   },
   {
@@ -62,16 +74,6 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Craft & Cup: Coffee and Spirits Web App',
-    ctx: <a href="https://mycraftcup.com/" target="_blank" rel="noopener noreferrer">mycraftcup.com</a>,
-    href: '/work/craft-and-cup',
-    no: 'Solo build',
-    bullets: [
-      'Designed and shipped a live full-stack product solo by directing AI coding agents, from wireframes through deployment, with an LLM workflow that turns freeform tasting notes into a structured flavor wheel.',
-      'Extended it to cocktails and spirits on shared components, and built it to WCAG 2.1 AA through self-directed conformance, with axe-core checks on every screen in both themes.',
-    ],
-  },
-  {
     title: 'Writing & Analysis',
     bullets: [
       'Sole-authored an APA 7 literature review synthesizing ten peer-reviewed sources on cognitive load and skill acquisition. Co-authored a health system quality proposal applying root cause analysis, Pareto prioritization, and FMEA with risk priority scoring.',
@@ -79,24 +81,27 @@ const PROJECTS: Project[] = [
   },
 ]
 
-const JOBS: { role: string; org: string; when: string; bullet: string }[] = [
+const JOBS: { role: string; org: string; when: string; bullets: string[] }[] = [
   {
     role: 'Senior Research Assistant',
     org: 'San Jose State University',
     when: 'Jan 2024 – Dec 2024',
-    bullet: 'Conducted and transcribed interviews, coded qualitative data, and processed survey responses for mixed-methods research. Promoted from intern in five months.',
+    bullets: ['Conducted and transcribed interviews, coded qualitative data, and processed survey responses for mixed-methods research. Promoted from intern in five months.'],
   },
   {
-    role: 'Sales Advisor, Home Theater',
+    role: 'Home Theater Specialist',
     org: 'Best Buy',
     when: 'Jul 2017 – Present',
-    bullet: 'Nine years in consumer technology, promoted through three roles. Trained every new hire in the department and built a training program delivered across multiple stores.',
+    bullets: [
+      'Nine years in consumer technology, promoted through three roles, from computer sales to Samsung home theater advisor to Home Theater Specialist. Trained every new hire in the department and built a training program delivered across multiple stores.',
+      'Advise high-end clients on custom home theaters, work with custom install and project managers, and keep department KPIs on target. Troubleshoot displays and systems on the floor, including reading wiring diagrams.',
+    ],
   },
   {
     role: 'Special Education Paraeducator',
     org: 'Discovery Charter School',
     when: 'Nov 2023 – Jun 2025',
-    bullet: 'Collected and analyzed individual behavior data over time to inform intervention.',
+    bullets: ['Collected and analyzed individual behavior data over time to inform intervention.'],
   },
 ]
 
@@ -119,7 +124,7 @@ export default function ResumePage() {
           <header className="rs-head">
             <div className="rs-id">
               <h1 className="rs-name">Nicholas S. <span className="tang">Mitchell.</span></h1>
-              <p className="rs-role">Human Factors &amp; UX Researcher</p>
+              <p className="rs-role">Human Factors Researcher · UX Designer &amp; Builder</p>
             </div>
             <div className="rs-actions">
               <a className="btn btn-primary" href="/resume.pdf" download="Nicholas-Mitchell-Resume.pdf">
@@ -140,8 +145,8 @@ export default function ResumePage() {
               <p className="rs-sum">
                 Human factors researcher with an M.S. in Human Factors and Ergonomics Engineering who runs studies end to end and
                 ships the software. Designs experiments and usability evaluations, secures IRB approval, recruits and moderates
-                participants, analyzes the data, and delivers recommendations ranked by severity. Also designs and builds live
-                products, with accessibility audited rather than assumed. Nine years in consumer technology.
+                participants, analyzes the data, and delivers recommendations ranked by severity. Also designs and ships live
+                products using AI-assisted coding, built to WCAG AA. Nine years in consumer technology.
               </p>
             </div>
           </section>
@@ -205,7 +210,7 @@ export default function ResumePage() {
                 <div className="rs-item" key={j.role}>
                   <Leader as="h3" when={j.when}>{j.role}</Leader>
                   <p className="rs-org">{j.org}</p>
-                  <ul className="rs-bul"><li>{j.bullet}</li></ul>
+                  <ul className="rs-bul">{j.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
                 </div>
               ))}
             </div>
