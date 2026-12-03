@@ -26,7 +26,8 @@ change keeps it true.
   only on things that go somewhere. Everything holds still under `prefers-reduced-motion`.
 - Ornament is `aria-hidden`. Color is never the only signal.
 - Real screenshots beat drawn placeholders, and an empty "drop in asset" box never ships. Craft &
-  Cup screenshots use the app's dark theme. Blur faces, strip location data.
+  Cup screenshots use the app's dark theme, except a figure about its light and dark themes.
+  Blur faces, strip location data.
 - Findings go on the roadmap in the session they are found, or they get lost.
 
 ## Honesty rules

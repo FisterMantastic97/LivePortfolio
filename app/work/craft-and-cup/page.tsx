@@ -182,10 +182,10 @@ export default function Page() {
                 <p className="fig-t">One tasting note, mapped onto the wheel</p>
               </div>
               <div className="shot-pair phones">
-                <Image src="/craft/bean-notes.jpg" width={750} height={1390} sizes="(min-width: 600px) 240px, 37vw" alt="Craft &amp; Cup bean page showing a long plain-language tasting note, with the detected flavors listed above it, including wild blackberry, blood orange, white peach, jasmine, dried rose, demerara, dark chocolate, tobacco, and crisp." />
-                <Image src="/craft/bean-profile.jpg" width={750} height={1390} sizes="(min-width: 600px) 240px, 37vw" alt="The same bean's one-line flavor profile above a multi-tier flavor wheel, with fruity, floral, and sweet families broken out into specific notes like blackberry and blood orange." />
+                <Image src="/craft/coffee-notes.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="A bean page's Flavors in your notes, with chips for walnut, hazelnut, milk chocolate, brown sugar, smoky, and brown roast, above the raw tasting notes written in plain words." />
+                <Image src="/craft/coffee-profile.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The same bean's one-line profile, a smooth, nutty espresso with milk chocolate sweetness, above its flavor wheel in browns and golds, with Brew this, Compare, and Edit buttons." />
               </div>
-              <p className="fig-note">An example entry from the live app. The note on the left is written the way people talk. The app pulls out the flavors and builds the profile and wheel on the right.</p>
+              <p className="fig-note">One of the app&rsquo;s built-in example beans. The note on the left is written the way people talk. The app pulls out the flavors and builds the wheel on the right.</p>
             </figure>
             <ol className="decisions" start={2}>
               {DECISIONS.slice(1, 3).map((d) => (
@@ -198,8 +198,8 @@ export default function Page() {
                 <p className="fig-t">A word next to every color, and a calculator that asks how it tasted</p>
               </div>
               <div className="shot-pair phones">
-                <Image src="/craft/bean-scores.jpg" width={750} height={1624} sizes="(min-width: 600px) 240px, 37vw" alt="Tasting score sliders for aroma, acidity, body, sweetness, and finish. Each score shows a number and a word label, such as 9 Excellent, 8 Great, and 5 Good." />
-                <Image src="/craft/brew-tasting.jpg" width={750} height={1624} sizes="(min-width: 600px) 240px, 37vw" alt="The brew calculator asking how the coffee is tasting, with options like too bitter, too sour, too weak, and too strong, above the coffee and water amounts." />
+                <Image src="/craft/coffee-scores.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="Tasting score sliders for aroma, acidity, body, sweetness, and finish. Each score shows a number and a word, such as 5 Good, 3 Fair, and 7 Great, with a Clear link." />
+                <Image src="/craft/coffee-brew-tasting.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The brew calculator asking How's it tasting, with buttons for first time brewing this, it's great, too bitter, too sour or acidic, too weak, and too strong, above 20 g of coffee and 320 ml of water." />
               </div>
               <p className="fig-note">Scores never rely on color alone (left). The brew tool asks how the cup tasted in plain words before it talks about numbers (right).</p>
             </figure>
@@ -239,19 +239,22 @@ export default function Page() {
             </figure>
             <p>My rule for it was &ldquo;consistency is key.&rdquo; A control both sides have does the same thing on both. The More menu is one sheet, and a dialog is a dialog. The drawings change the look, never the interaction, and a browser test holds the shared controls to that, so the two sides can&rsquo;t quietly drift apart.</p>
             <Pull>The bar gets its own look. It never gets its own behavior.</Pull>
-            <p>A bolder look makes contrast harder, so it was checked before and after the build. All 44 screens were drawn for phone and desktop, in light and dark, and each was checked for WCAG 2.1 AA contrast on a local render. Now a test holds every text and accent color on the bar to 4.5:1 or better on all four of its surfaces.</p>
-            <p>A theme swap also breaks things a palette swap never would. By day the bar&rsquo;s top bar is walnut, and the page&rsquo;s green focus ring measured 1.02:1 against it. So the ring switches to a dark ink there and keeps its 3:1.</p>
+            <p>Each side also has a day and a night. Coffee&rsquo;s light theme is its own parchment palette, with a gold that passes contrast on it, not an inverted dark mode. The bar trades its lamp-lit shipwreck for a bamboo bar in sunlight with palm shadows. That makes four themes, and the controls never move in any of them.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 06 · The room</p>
-                <p className="fig-t">How far out the bar goes</p>
+                <p className="fig-k">★ Fig 06 · Day and night</p>
+                <p className="fig-t">Four themes, one set of controls</p>
               </div>
               <div className="shot-pair phones">
-                <Image src="/craft/bar-home.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The spirits side's Home screen, titled Craft &amp; Cup Spirits &amp; Cocktails, under paper lanterns and a pufferfish lamp. A panel below says Your bar starts here, with Log bottles, Save your drinks, and Mix with help, and a Create a free account button." />
-                <Image src="/craft/bar-cocktail.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="An example Daiquiri on the spirits side, rated 8.6 out of 10, with its spec of gold rum, lime juice, and simple syrup in ounces, a lime wheel garnish, and a Mix this button." />
+                <Image src="/craft/coffee-home-dark.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="Coffee's Home by night. A multicolored example flavor wheel on near-black, above the bean it came from, Southern Weather from Onyx Coffee Lab, and the notes written for it." />
+                <Image src="/craft/coffee-home-light.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The same part of coffee's Home by day, on cream parchment with darker ink, the same flavor wheel and the same words." />
+                <Image src="/craft/bar-home.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The bar's Home by night, titled Craft &amp; Cup Spirits &amp; Cocktails, under paper lanterns and a pufferfish lamp, above a Your bar starts here panel." />
+                <Image src="/craft/bar-home-day.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The bar's Home by day. Bamboo posts and green lanterns in sunlight, a wooden sign for Craft &amp; Cup Spirits &amp; Cocktails, and the same Your bar starts here panel on a cream card." />
               </div>
-              <p className="fig-note">The bar&rsquo;s Home under paper lanterns (left), and a cocktail&rsquo;s page (right). The tab bar, the cards, and the way a recipe opens all match coffee&rsquo;s.</p>
+              <p className="fig-note">Coffee by night and by day (top), and the bar by night and by day (bottom). Each side follows the device&rsquo;s setting, with a switch to choose. The tab bar, the panels, and every control stay put. Captured December 2026 from a local build, using the app&rsquo;s built-in examples.</p>
             </figure>
+            <p>A bolder look and four themes make contrast harder, so it was checked before and after the build. All 44 bar screens were drawn for phone and desktop, in light and dark, and each was checked for WCAG 2.1 AA contrast on a local render. Contrast for every color token is measured in all four themes, and on the bar a test holds every text and accent color to 4.5:1 or better on all four of its surfaces.</p>
+            <p>A theme swap also breaks things a palette swap never would. By day the bar&rsquo;s top bar is walnut, and the page&rsquo;s green focus ring measured 1.02:1 against it. So the ring switches to a dark ink there and keeps its 3:1.</p>
             <p>The bar&rsquo;s own tools follow the same rules as coffee&rsquo;s. Fix my drink asks how the last one tasted in plain words, like too sour or too sweet, and gives a bartender&rsquo;s read of the whole spec. A cocktail gets a flavor wheel of its own, built from the spirits branch of the flavor vocabulary.</p>
             <figure className="figure">
               <div className="fig-head">
@@ -344,13 +347,13 @@ export default function Page() {
             <figure className="figure">
               <div className="fig-head">
                 <p className="fig-k">★ Fig 10 · Live</p>
-                <p className="fig-t">mycraftcup.com, the coffee side in October 2026</p>
+                <p className="fig-t">mycraftcup.com, the coffee side in December 2026</p>
               </div>
               <div className="shot-pair phones">
-                <Image src="/craft/landing-wheel.jpg" width={750} height={1624} sizes="(min-width: 600px) 240px, 37vw" alt="The Craft &amp; Cup landing page with a colorful multi-tier flavor wheel for a featured coffee and its tasting note." />
-                <Image src="/craft/brew-methods.jpg" width={750} height={1624} sizes="(min-width: 600px) 240px, 37vw" alt="The Brew screen with eight brew methods to pick from and the grind, ratio, temperature, bloom, and brew time for pour over." />
+                <Image src="/craft/coffee-home-hero.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="Coffee's Home in art deco. Craft &amp; Cup in spaced serif capitals between gold diamonds, the line For the curious cup, a short description, and a framed Create a free account button." />
+                <Image src="/craft/coffee-brew-methods.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The Brew screen with eight brew methods to pick from, Pour Over chosen, and the grind, ratio, temperature, bloom, and brew time for it." />
               </div>
-              <p className="fig-note">Captured October 2026. The app keeps changing, so these will too.</p>
+              <p className="fig-note">Captured December 2026 from a local build of the current code. The app keeps changing, so these will too.</p>
             </figure>
             <Takeaways items={[
               <><b>The dangerous failures are the silent ones.</b> The worst bugs never threw an error. Failed saves said &ldquo;Added to your journal&rdquo; for beans that vanished on reload. Each one now has a test or a monitor, which is the patient-safety habit of designing for the failure you can&rsquo;t see.</>,
