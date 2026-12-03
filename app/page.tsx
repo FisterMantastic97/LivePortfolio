@@ -28,11 +28,11 @@ const PERSON = {
   '@type': 'Person',
   name: 'Nicholas Mitchell',
   url: 'https://live-portfolio-snowy.vercel.app',
-  jobTitle: 'UX Researcher',
-  description: 'Human factors and UX researcher. Runs studies end to end and ships the software.',
+  jobTitle: ['Human Factors Researcher', 'UX Designer'],
+  description: 'Human factors researcher and UX designer. Runs studies end to end and ships the software.',
   address: { '@type': 'PostalAddress', addressLocality: 'San José', addressRegion: 'CA', addressCountry: 'US' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'San José State University' },
-  knowsAbout: ['UX research', 'Human factors', 'Usability testing', 'Accessibility', 'Automotive UX'],
+  knowsAbout: ['UX research', 'Human factors', 'Usability testing', 'Product design', 'Accessibility', 'Automotive UX'],
   sameAs: ['https://www.linkedin.com/in/nicholasscottmitchell/'],
 }
 
@@ -46,7 +46,7 @@ export default function Home() {
           <div className="container">
             <p className="masthead">
               <span>The 2026 Catalog</span>
-              <span>UX research + human factors</span>
+              <span><span className="nw">Human factors researcher&nbsp;·</span> <span className="nw">UX designer &amp; builder</span></span>
               <span>San José, California</span>
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function Home() {
               I run real studies, then design and build what they point to. A human factors
               researcher who ships, working across automotive UX, accessibility, and safety-critical interfaces.
             </p>
-            <p className="hero-open"><span className="dot" aria-hidden="true" />Open to UX research and human factors roles</p>
+            <p className="hero-open"><span className="dot" aria-hidden="true" />Open to UX research, human factors, usability, and product design roles</p>
             <ul className="proof" aria-label="At a glance">
               {PROOF.map(([n, l]) => (
                 <li key={l}><span className="proof-n">{n}</span><span className="proof-l">{l}</span></li>
@@ -109,7 +109,7 @@ export default function Home() {
               <div className="stampbox">Place stamp here</div>
               <p className="kicker">★ Mail this coupon today ★</p>
               <h2>Let&rsquo;s make something people can <span className="tang">actually use.</span></h2>
-              <p className="sub">Open to UX research and human factors roles. Fill it out, drop it in the box.</p>
+              <p className="sub">Open to UX research, human factors, usability, and product design roles. Fill it out, drop it in the box.</p>
               <form className="coupon-form" action="https://formspree.io/f/xzdqwdaa" method="POST">
                 <div className="fields">
                   <p className="field">

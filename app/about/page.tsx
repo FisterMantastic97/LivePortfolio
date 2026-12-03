@@ -17,7 +17,7 @@ const FACTS: [string, string][] = [
   ['Based in', 'San José, California'],
   ['Degree', 'M.S. Human Factors and Ergonomics, SJSU, 2026'],
   ['Focus', 'Automotive UX, accessibility, safety-critical interfaces'],
-  ['Open to', 'UX research and human factors roles'],
+  ['Open to', 'UX research, human factors, usability, and product design roles'],
 ]
 
 const FOCUS = [
@@ -298,7 +298,7 @@ export default function AboutPage() {
           <div className="cta-block">
             <div className="pad-cta">
               <h2>Let&rsquo;s <span className="tang">talk.</span></h2>
-              <p>Open to UX research and human factors roles. If your problem is a real one, I&rsquo;d like to hear about it.</p>
+              <p>Open to UX research, human factors, usability, and product design roles. If your problem is a real one, I&rsquo;d like to hear about it.</p>
               <div className="cta-actions">
                 <a className="btn btn-primary" href="/#contact">Get in touch <span className="arw">→</span></a>
                 <a className="btn btn-ghost" href="/resume">Resume</a>

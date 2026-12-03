@@ -727,7 +727,9 @@ ul.sc-list{list-style:disc;}
 .hero-cover{padding-top:clamp(16px,2.6vw,28px);}
 .masthead{display:flex;justify-content:space-between;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:0 0 clamp(26px,4.5vw,46px);padding:8px 0;border-top:6px double var(--espresso);border-bottom:6px double var(--espresso);font-family:var(--font-sub);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
 .masthead span:nth-child(2){color:var(--tang-ink);}
-@media(max-width:640px){.masthead{justify-content:center;font-size:11px;letter-spacing:1.5px;}.masthead span:nth-child(3){display:none;}}
+/* The role line breaks between its two roles, never inside one. */
+.masthead .nw{white-space:nowrap;}
+@media(max-width:640px){.masthead{justify-content:center;text-align:center;font-size:11px;letter-spacing:1.5px;}.masthead span:nth-child(3){display:none;}}
 .hero-body{position:relative;}
 .hero-body > :not(.cover-art){position:relative;z-index:1;}
 .cover-art{position:absolute;z-index:0;top:70px;right:-170px;width:440px;height:440px;pointer-events:none;}

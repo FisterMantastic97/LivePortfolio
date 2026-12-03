@@ -7,6 +7,9 @@ export type PlateKind = 'craft' | 'poe2' | 'thesis' | 'partiful' | 'dash'
 
 const ACCENT: Record<PlateKind, string> = { craft: 'soda', poe2: 'tang', thesis: 'pool', partiful: 'sun', dash: 'walnut' }
 
+/** A course number reads "No. ISE 298". A tag that isn't a course number, like "Solo build", reads as written. */
+export const catLabel = (catno: string) => (/\d/.test(catno) ? `No. ${catno}` : catno)
+
 /**
  * A catalog plate: the real work, set on a colored backdrop like a product shot,
  * with the headline finding stamped on. Cards use it as decoration (alt text off);
@@ -17,7 +20,7 @@ export default function WorkPlate({ kind, cover = false, catno }: { kind: PlateK
 
   return (
     <div className={`wp wp-${kind} wp-${ACCENT[kind]}${cover ? ' wp-cover' : ''}`} aria-hidden={cover ? undefined : true}>
-      {catno && <span className="wp-no">No. {catno}</span>}
+      {catno && <span className="wp-no">{catLabel(catno)}</span>}
       {cover && CALLOUTS[kind]?.map((c) => <Callout key={c.t} {...c} />)}
       {kind === 'poe2' && (
         <>

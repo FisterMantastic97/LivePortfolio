@@ -67,7 +67,7 @@ export default function Page() {
           <MetaStrip items={[
             ['Role', 'Product owner + designer (solo)'],
             ['Type', 'Personal product, two sides'],
-            ['Stack', 'Next.js · Supabase · Claude'],
+            ['Stack', 'Next.js · Supabase · Claude · Vercel · PostHog · Sentry'],
             ['Status', 'Live · mycraftcup.com'],
             ['Timeline', 'April 2026 to now'],
           ]} />
@@ -313,7 +313,7 @@ export default function Page() {
             <p>Verification beats trust. Every bug fix comes with a test that fails on the old code. Refactors must leave 204 snapshot screenshots identical. Every UI change gets checked on a live preview before it merges.</p>
               <DeepRead title="Engineering, security, and quality">
                 <dl className="specs">
-                  <div><dt>Stack</dt><dd>Next.js 16 and React 19, Supabase for Postgres, passwordless auth, and storage, Claude Haiku through Vercel AI Gateway, and Vercel hosting. Installable as a PWA.</dd></div>
+                  <div><dt>Stack</dt><dd>Next.js 16 and React 19, Supabase for Postgres, passwordless auth, and storage, Claude Haiku through Vercel AI Gateway, and Vercel hosting. PostHog for product analytics and Sentry for error reports. Installable as a PWA.</dd></div>
                   <div><dt>Architecture</dt><dd>In July the app lived in two near-duplicate page files, so every fix had to land twice, and once it didn&rsquo;t. In October the remaining 18,900-line page became a 1,350-line shell and 14 feature modules, and the snapshot harness showed every screen unchanged.</dd></div>
                   <div><dt>AI on the server</dt><dd>Model calls go through server routes that hold the key, check the session, and enforce a monthly quota, 10 flavor maps and 5 recommendations on the free tier. Clients send structured data, never prompt text.</dd></div>
                   <div><dt>Security</dt><dd>Row-level security, an enforced Content Security Policy, passwordless sign-in, and private photos behind short-lived signed links. Photos are re-encoded in the browser, so location data never reaches storage.</dd></div>

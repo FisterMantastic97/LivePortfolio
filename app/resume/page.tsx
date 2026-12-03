@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import EmailButton from '@/components/EmailButton'
+import { catLabel } from '@/components/WorkPlate'
 
 // The web edition of his master resume (Nicholas_Mitchell_Resume_Master.pdf, sent 2026-12-03). Keep the wording
 // in step with it and with /public/resume.pdf when any of them changes.
@@ -194,7 +195,7 @@ export default function ResumePage() {
                   </ul>
                   {p.href && (
                     <Link className="rs-case" href={p.href}>
-                      <span className="rs-no">No. {p.no}</span>
+                      <span className="rs-no">{catLabel(p.no ?? '')}</span>
                       <span className="rs-go">Read the case study</span>
                     </Link>
                   )}

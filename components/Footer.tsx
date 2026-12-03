@@ -24,7 +24,7 @@ export default function Footer({ prevHref, prevLabel = 'All work', nextHref, nex
       )}
       <div className="backcover">
         <p className="bc-mark">Nicholas <span>Mitchell</span></p>
-        <p className="bc-line">UX research and human factors, <i>printed in San José</i></p>
+        <p className="bc-line">Human factors research and UX design, <i>printed in San José</i></p>
         <div className="seals">
           <div className="seal-badge">Built for<br />humans</div>
           <Link className="seal-badge" href="/accessibility">Meets<br />WCAG AA<span className="sb-script">Guaranteed</span><span className="sr-only">. Read the accessibility statement.</span></Link>

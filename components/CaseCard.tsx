@@ -62,7 +62,7 @@ export const CASES: CaseMeta[] = [
     kind: 'Product design and build',
     title: 'Just write what you taste.',
     blurb: 'A live AI tasting journal for coffee and, since November, cocktails and spirits. I designed and shipped it solo by directing AI coding agents. Plain-language notes become a structured flavor wheel.',
-    facts: [['Role', 'Product owner and designer, solo'], ['Stack', 'Next.js, Supabase, Claude'], ['Status', 'Live, coffee and spirits']],
+    facts: [['Role', 'Product owner and designer, solo'], ['Stack', 'Next.js, Supabase, Claude, Vercel, PostHog, Sentry'], ['Status', 'Live, coffee and spirits']],
     cat: 'design',
     badge: 'New update',
   },
