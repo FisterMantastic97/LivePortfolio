@@ -87,7 +87,7 @@ export default function Page() {
           <Section num="01" heading="At a Glance">
             <p>You log a bag of beans and describe how it tastes, in your own words. The app maps those words onto the Specialty Coffee Association flavor wheel. Over time the journal builds a picture of your palate. It shows the flavor families you return to, your go-to origins, and how your taste drifts month to month.</p>
             <p>Around that sit a brew calculator and espresso timer, drink recipes, side-by-side compare, a friends feed, and a public profile that reads like a coffee identity instead of a list of posts.</p>
-            <p>Since November there&rsquo;s a second side, a tiki bar for spirits and cocktails. It has its own journal of bottles, cocktail recipes, and a Mix bench, all on the same components as coffee.</p>
+            <p>Since November there&rsquo;s a second side, a tiki bar for spirits and cocktails. It has its own journal of bottles, cocktail recipes, and a Mix bench, all on the same components as coffee. Both sides can now read a bag or label from a photo and keep a pantry of what you have at home.</p>
             <p>I own every product and design decision. I started with almost no coding experience, so I built it by directing AI coding agents under rules I set, and every design change waits for my approval.</p>
             <Stats
               items={[
@@ -279,6 +279,29 @@ export default function Page() {
 
           <Section
             num="06"
+            heading="New on Both Sides"
+            summary="Two features shipped for both sides at once. Snap a bag reads a label into the form, and the Pantry knows what you have at home and what you can make with it. Both say only what they actually did."
+          >
+            <p>Snap a bag fills in the Log form from a photo of a coffee bag or a bottle&rsquo;s label. Nothing is sent, and no AI use is spent, until you press Read it. A photo that looks dark or blurry asks for a retake first.</p>
+            <p>After a read, the form says &ldquo;Read, not saved.&rdquo; Every field the photo filled carries a gold edge and the words &ldquo;From the bag&rdquo; until you edit it. A doubtful field says Check, and one that wasn&rsquo;t there says Not on the bag. The roaster&rsquo;s own tasting words stay in their own place, and only a tap moves one into your notes. One checkbox lets the app fill what&rsquo;s still empty from the web, and each of those fields names the page it came from.</p>
+            <Pull>You can always tell what you typed from what the app read.</Pull>
+            <p>The Pantry is what you have at home, kept once for both bars. A switch on each card marks a bean or a bottle as on hand, with Yes or No written beside it, so the state never rests on color alone. It flips at once, and if the save fails it flips back and says so. Extras like milk or lime juice live there too.</p>
+            <p>What can I make? reads the pantry against your recipes and the classics. It sorts drinks into Make now, One or two short, and a shopping list. A recipe it can&rsquo;t read is counted and named, never called makeable.</p>
+            <figure className="figure">
+              <div className="fig-head">
+                <p className="fig-k">★ Fig 08 · Two new tools</p>
+                <p className="fig-t">A label read you can check, and a pantry that knows what&rsquo;s missing</p>
+              </div>
+              <div className="shot-pair phones">
+                <Image src="/craft/snap-card.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="The Snap the bag card at the top of coffee's Log Bean form. It asks Have the bag in front of you, says nothing is saved until you check it and press Save, offers a Fill in what's missing from the web checkbox, and Take a photo and Choose a photo buttons, with a line on what a read costs." />
+                <Image src="/craft/bar-make.jpg" width={750} height={1623} sizes="(min-width: 600px) 240px, 37vw" alt="What can I make on the bar, from the example pantry and the classics. Under Make now, four drinks are listed, starting with a Daiquiri in a coupe and a Planter's Punch in a highball, each tagged Classic." />
+              </div>
+              <p className="fig-note">Snap the bag before a read, on coffee (left). What can I make? on the bar, from the example pantry (right). Captured December 2026 from a local build, using the app&rsquo;s built-in examples.</p>
+            </figure>
+          </Section>
+
+          <Section
+            num="07"
             heading="How It Was Built"
             summary="I directed AI coding agents the way a human factors engineer supervises automation. I set the goals, the rules, and the checkpoints."
           >
@@ -298,12 +321,12 @@ export default function Page() {
               </DeepRead>
           </Section>
 
-          <Outcome num="07">
+          <Outcome num="08">
             <p>It&rsquo;s live at mycraftcup.com. Accessibility is checked by machine on every pull request. An axe-core suite tests every tab and dialog on both sides, in both themes, at phone and desktop widths, and a change that breaks it can&rsquo;t merge. To be precise, this is self-directed WCAG 2.1 AA conformance, not a third-party audit.</p>
             <p className="twist">Measured, not eyeballed. Contrast ratios were computed, and text under 12px on phones went from 289 of 650 elements to 99.</p>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 08 · Before and after</p>
+                <p className="fig-k">★ Fig 09 · Before and after</p>
                 <p className="fig-t">Accessibility fixes, with the numbers</p>
               </div>
               <div className="ba-wrap" tabIndex={0} role="region" aria-label="Accessibility fixes, before and after">
@@ -320,7 +343,7 @@ export default function Page() {
             </figure>
             <figure className="figure">
               <div className="fig-head">
-                <p className="fig-k">★ Fig 09 · Live</p>
+                <p className="fig-k">★ Fig 10 · Live</p>
                 <p className="fig-t">mycraftcup.com, the coffee side in October 2026</p>
               </div>
               <div className="shot-pair phones">
@@ -338,7 +361,7 @@ export default function Page() {
           </Outcome>
 
           <Reflection
-            num="08"
+            num="09"
             summary="Directing AI agents turned out to be a human factors problem. Next is testing with real users."
             items={[
             { h: 'What I learned', body: 'Directing AI agents is a human factors problem. The work got trustworthy once the rules, checkpoints, and verification were designed, not when the code got faster. Honesty is a design constraint too, which is why the recommender suggests styles and never invents products.' },
