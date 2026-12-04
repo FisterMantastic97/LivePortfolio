@@ -15,18 +15,39 @@ export type CaseMeta = {
   badge?: string
 }
 
+/**
+ * A card is one link: its title. The link's click area stretches over the whole card (`.card-link`
+ * in globals.css), so the card still opens from anywhere, but a screen reader hears only the
+ * finding as the link name, not the plate, blurb and facts (WCAG 2.4.4, Nielsen 8). The name is the
+ * title's own visible text, so it matches what a voice user sees (WCAG 2.5.3). "Read the case
+ * study" is the visual cue and is not read a second time.
+ */
+function Meta({ c }: { c: CaseMeta }) {
+  return (
+    <p className="card-meta">
+      <span className="cm-proj">{c.project}</span>
+      <span className="cm-kind">{c.kind}</span>
+      {c.badge && <span className="cm-new">{c.badge}</span>}
+    </p>
+  )
+}
+
+function Title({ c }: { c: CaseMeta }) {
+  return <h3><Link className="card-link" href={`/work/${c.slug}`}>{c.title}</Link></h3>
+}
+
 /** Home page card: plate on top, the finding as the headline. */
 export default function CaseCard({ c }: { c: CaseMeta }) {
   return (
-    <Link className="card" href={`/work/${c.slug}`}>
+    <article className="card">
       <WorkPlate kind={c.plate} catno={c.catno} />
       <div className="card-body">
-        <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span>{c.badge && <span className="cm-new">{c.badge}</span>}</p>
-        <h3>{c.title}</h3>
+        <Meta c={c} />
+        <Title c={c} />
         <p className="card-out">{c.blurb}</p>
-        <span className="card-go">Read the case study</span>
+        <span className="card-go" aria-hidden="true">Read the case study</span>
       </div>
-    </Link>
+    </article>
   )
 }
 
@@ -34,20 +55,20 @@ export default function CaseCard({ c }: { c: CaseMeta }) {
 export function CaseRow({ c }: { c: CaseMeta }) {
   return (
     <li id={c.slug}>
-      <Link className="crow" href={`/work/${c.slug}`}>
+      <article className="crow">
         <WorkPlate kind={c.plate} catno={c.catno} />
         <div className="card-body">
-          <p className="card-meta"><span className="cm-proj">{c.project}</span><span className="cm-kind">{c.kind}</span>{c.badge && <span className="cm-new">{c.badge}</span>}</p>
-          <h3>{c.title}</h3>
+          <Meta c={c} />
+          <Title c={c} />
           <p className="card-out">{c.blurb}</p>
           <dl className="crow-facts">
             {c.facts.map(([dt, dd]) => (
               <div key={dt}><dt>{dt}</dt><dd>{dd}</dd></div>
             ))}
           </dl>
-          <span className="card-go">Read the case study</span>
+          <span className="card-go" aria-hidden="true">Read the case study</span>
         </div>
-      </Link>
+      </article>
     </li>
   )
 }

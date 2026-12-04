@@ -22,6 +22,9 @@ change keeps it true.
   and Full read, before anything ships. That keeps the footer seal true.
 - Colors come from the tokens on `:root`. Fix a drifted color by pointing it at its token, never
   with a new hex. Small orange text uses `--tang-ink`.
+- Every font size, tint, shadow, duration, easing and layer names a token on `:root`
+  (docs/design-system.md 2.1 to 2.4). Raw values live only inside drawings. Nothing a person
+  reads is under 12px.
 - Motion only when something changes state. Nothing loops in peripheral vision. Hover effects
   only on things that go somewhere. Everything holds still under `prefers-reduced-motion`.
 - Ornament is `aria-hidden`. Color is never the only signal.

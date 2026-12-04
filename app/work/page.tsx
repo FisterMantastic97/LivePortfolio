@@ -18,7 +18,7 @@ export default function WorkPage() {
       <main id="main" className="page">
         <div className="work-head">
           <div>
-            <h1 className="sh page-title" style={{ fontSize: 'clamp(40px,7vw,72px)', margin: '0 0 18px' }}>
+            <h1 className="sh page-title" style={{ fontSize: 'var(--type-page-lg)', margin: '0 0 18px' }}>
               The <span className="tang">work.</span>
             </h1>
             <p className="work-intro">
