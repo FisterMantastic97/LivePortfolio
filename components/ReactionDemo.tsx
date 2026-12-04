@@ -174,6 +174,7 @@ export default function ReactionDemo() {
         ref={sceneEl}
         className={`demo-scene is-${phase}`}
         tabIndex={phase === 'running' ? 0 : -1}
+        role="application"
         aria-label="Driving scene. Answer each alert with its matching control."
       >
         <RoadScene moving>

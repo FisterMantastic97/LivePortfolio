@@ -106,7 +106,7 @@ export default function Home() {
           <div className="container">
             <div className="coupon">
               <span className="scissors" aria-hidden="true">✂</span>
-              <div className="stampbox">Place stamp here</div>
+              <div className="stampbox" aria-hidden="true">Place stamp here</div>
               <p className="kicker">★ Mail this coupon today ★</p>
               <h2>Let&rsquo;s make something people can <span className="tang">actually use.</span></h2>
               <p className="sub">Open to UX research, human factors, usability, and product design roles. Fill it out, drop it in the box.</p>

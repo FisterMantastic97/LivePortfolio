@@ -3,6 +3,11 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { Sputnik } from '@/components/Brand'
 
+export const metadata = {
+  title: 'Page not found | Nicholas Mitchell',
+  robots: { index: false },
+}
+
 export default function NotFound() {
   return (
     <>

@@ -18,7 +18,7 @@ export function Doc({ form, title, note, children }: { form: string; title: stri
   return (
     <section className="doc">
       <p className="doc-top"><span>{form}</span>{note && <span className="doc-ex">{note}</span>}</p>
-      <h4 className="doc-title">{title}</h4>
+      <h3 className="doc-title">{title}</h3>
       {children}
     </section>
   )
