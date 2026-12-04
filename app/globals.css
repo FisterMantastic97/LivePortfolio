@@ -942,3 +942,50 @@ a.seal-badge{text-decoration:none;color:var(--espresso);}
 .backcover .copy a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--sunray);}
 .backcover .copy a:hover{color:var(--sunray);}
 .backcover a:focus-visible,.currently a:focus-visible{outline-color:var(--sunray);}
+
+/* =========================================================
+   Expert review fixes, 2026-12-03
+   ========================================================= */
+
+/* Labels a recruiter or hiring manager reads hold a 12px floor (Apple HIG Typography). */
+.meta dt,.plate-rows dt,.curgrid dt,.coupon .lbl{font-size:12px;}
+@media(max-width:640px){.masthead{font-size:12px;letter-spacing:1.2px;}}
+@media(max-width:620px){.proof-l{font-size:12px;}}
+@media(max-width:520px){.hero-open{font-size:12px;letter-spacing:.8px;}}
+
+/* Under WCAG text spacing on a narrow phone, Under the hood panels clipped words, because the
+   panel hides overflow for its open animation (WCAG 1.4.12, 1.4.10). The content now wraps instead. */
+.loop li{min-width:0;}
+.loop b,.loop span{overflow-wrap:anywhere;}
+@media(max-width:359px){.loop{grid-template-columns:1fr;}.loop li::after{display:none !important;}}
+@media(max-width:480px){.specs .sx b{white-space:normal;}}
+.specs > div > *{min-width:0;}
+
+/* Touch targets: 44px on phones and touch screens (Apple HIG, our 44px rule). WCAG 2.5.8's 24px
+   already holds everywhere. Where a bigger box would move an underline or the layout, an invisible
+   ::after widens the hit area instead, and the areas are kept from overlapping. */
+@media(max-width:640px),(pointer:coarse){
+  .nav a{min-height:44px;display:inline-flex;align-items:center;}
+  .nav a.active{min-height:47px;}
+  .wordmark{display:inline-block;padding-top:6px;padding-bottom:6px;}
+  .switch::after{content:"";position:absolute;inset:-8px -4px;}
+  .crumb a,.cover-doc a,.csnav a,.intro-link a,.rs-contact a,.fig-table-btn{position:relative;}
+  .crumb a::after,.cover-doc a::after,.intro-link a::after,.fig-table-btn::after{content:"";position:absolute;inset:-10px -4px;}
+  .rs-contact a::after{content:"";position:absolute;inset:-14px -4px;}
+  .csnav a::after{content:"";position:absolute;inset:-12px -6px;}
+  .rs-contact{gap:26px 0;}
+  .rs-case{min-height:44px;}
+  .toc li a{padding:13px 0;}
+  .filters button{padding-top:10px;padding-bottom:10px;}
+  .more{min-height:44px;}
+  .rtc-bar{width:clamp(44px,11vw,48px);}
+}
+@media(max-width:560px){
+  .nav{flex-wrap:nowrap;}
+  .nav a{font-size:12px;letter-spacing:.6px;padding-left:9px;padding-right:9px;}
+}
+@media(max-width:350px){.nav{gap:3px;}.nav a{letter-spacing:.3px;padding-left:7px;padding-right:7px;}}
+
+/* "1,000+" ran past its tile on phones narrower than 390px (WCAG 1.4.10). */
+@media(max-width:385px){.proof-n{font-size:19px;}.proof li{padding-left:8px;padding-right:8px;}}
+@media(max-width:340px){.proof-n{font-size:17px;}}
